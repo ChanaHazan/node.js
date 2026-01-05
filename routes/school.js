@@ -1,9 +1,9 @@
 const express=require('express')
 
 const router=express.Router()
-const {getStudentDetails,getAllGila,addStudent,grade, deleteStudentById,updateMark,createFile,returnData}=require('../controller/school')
+const {getStudentDetails,getName,addStudent,grade, deleteStudentById,updateMark,createFile,returnData}=require('../controller/school')
 router.get('/getStudentDetails',getStudentDetails)
-router.get('/getAllGila',getAllGila)
+router.get('/getName',getName)
 router.post('/addStudent',addStudent)
 router.get('/grade',grade)
 router.delete('/deleteStudentById/:id',deleteStudentById)
