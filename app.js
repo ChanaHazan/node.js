@@ -6,15 +6,12 @@ const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
-// זה התיקון הקריטי שהוספת - מעולה!
 app.use(express.json());
 
-// חיבור הנתיבים
 app.use('/api/auth', authRoutes);
 app.use('/api/recipes', recipeRoutes);
 
-// עדיף למשוך את הכתובת מה-env (MONGO_URI)
-const dbURI = process.env.MONGO_URI || 'mongodb+srv://ch0527119706_db_user:Ha91XehjGYGTAjbb@clusterchani.8fefhe5.mongodb.net/?appName=ClusterChani';
+const dbURI = process.env.MONGO_URI;
 
 mongoose.connect(dbURI)
   .then(() => {

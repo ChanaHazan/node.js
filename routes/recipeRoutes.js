@@ -2,7 +2,7 @@ const express=require('express');
 const router=express.Router();
 
 const {GetRecipes,AddRecipe,DeleteRecipes,UpdateRecipes}=require('../controllers/recipeController');
-const checkAuth = require('../middle-weres/authMiddleWare'); // המאבטח שיצרנו
+const checkAuth = require('../middle-weres/authMiddleWare');
 router.get('/all',checkAuth,GetRecipes);
 router.post('/add',checkAuth,AddRecipe);
 router.delete('/delete/:id',checkAuth,DeleteRecipes);
